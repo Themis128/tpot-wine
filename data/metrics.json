@@ -1,12 +1,12 @@
 {
-    "r2": 0.8927,
-    "rmse": 0.295,
-    "mae": 0.1821,
-    "task": "forecasting",
-    "algorithm": "XGBoost",
-    "trained_on": "2025-04-22",
-    "dataset": "combined_wine_quality.csv",
-    "num_features": 120,
-    "num_samples": 1500,
-    "description": "Model trained to predict wine quality scores based on weather and soil data."
+  "r2": 0.8621448278427124,
+  "rmse": 0.46050989392407443,
+  "mae": 0.3646525740623474,
+  "task": "forecasting",
+  "algorithm": "XGBoost",
+  "trained_on": "2026-11-30",
+  "dataset": "17 regional combined_*_filled.csv",
+  "num_features": 216,
+  "num_samples": 1477,
+  "description": "Model trained to predict wine quality scores based on weather and soil data. Target column excluded from features (no leakage)."
 }

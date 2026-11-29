@@ -39,6 +39,31 @@ def load_metrics():
 def load_region_profiles():
     with open(REGION_PROFILE_PATH, encoding="utf-8") as f: return json.load(f)
 
+@st.cache_data
+def load_feature_stats():
+    """Observed min/max/median per schema feature across all regional datasets."""
+    target = schema.get("target", "wine_quality_score")
+    feats = [f for f in schema["features"] if f != target]
+    frames = []
+    for path in DATA_DIR.glob("*.csv"):
+        df = pd.read_csv(path)
+        keep = [c for c in feats if c in df.columns]
+        if keep:
+            frames.append(df[keep])
+    if not frames:
+        return {}
+    all_data = pd.concat(frames, ignore_index=True)
+    stats = {}
+    for feat in all_data.columns:
+        col = pd.to_numeric(all_data[feat], errors="coerce")
+        if col.notna().any():
+            stats[feat] = {
+                "min": float(col.min()),
+                "max": float(col.max()),
+                "median": float(col.median()),
+            }
+    return stats
+
 def get_region_file_map():
     files = list(DATA_DIR.glob("*.csv"))
     def extract_region_name(path):
@@ -110,7 +135,11 @@ elif page == "📈 Train New Model":
         st.write("Dataset preview", df.head())
 
         target = "wine_quality_score"
-        X = df[schema["features"]]
+        if target not in df.columns:
+            st.error(f"Uploaded dataset must contain the target column '{target}'.")
+            st.stop()
+        train_feats = [f for f in schema["features"] if f != target]
+        X = df[train_feats]
         y = df[target]
 
         if st.button("Train Model"):
@@ -131,7 +160,7 @@ elif page == "📈 Train New Model":
                 "algorithm": "XGBoost",
                 "trained_on": timestamp,
                 "dataset": train_file.name,
-                "num_features": len(schema["features"]),
+                "num_features": len(train_feats),
                 "num_samples": len(df)
             }
 
@@ -143,13 +172,78 @@ elif page == "📈 Train New Model":
 # ========== PAGE: PREDICT ==========
 elif page == "🔍 Predict Sample":
     st.title("🔍 Predict Wine Quality")
-    inputs = {}
+    target = schema.get("target", "wine_quality_score")
+    predict_feats = [f for f in schema["features"] if f != target]
+    stats = load_feature_stats()
+
+    st.caption(
+        f"Defaults are the training-data median per feature. "
+        f"The target column `{target}` is not an input — the model expects it as missing (NaN), "
+        f"so the score can't leak its own answer."
+    )
+
+    # ---- sample loader: seed session_state before inputs instantiate ----
+    region_map = get_region_file_map()
+    scol1, scol2 = st.columns([3, 1])
+    sample_region = scol1.selectbox("Load a real observed day", ["(manual entry)"] + list(region_map.keys()))
+    if scol2.button("🎲 Random sample"):
+        if sample_region == "(manual entry)":
+            st.warning("Pick a region first to load a real observation.")
+        else:
+            df = load_and_clean_csv(region_map[sample_region])
+            row = df.sample(1).iloc[0]
+            for feat in predict_feats:
+                if feat in df.columns and pd.notna(row[feat]):
+                    st.session_state[f"in_{feat}"] = float(row[feat])
+            st.info(f"Loaded a real observation from {sample_region} — adjust any field, then Predict.")
+
+    # ---- initialize defaults (training median) before widgets render ----
+    for feat in predict_feats:
+        st.session_state.setdefault(f"in_{feat}", stats.get(feat, {}).get("median", 0.0))
+
     cols = st.columns(3)
-    for i, feat in enumerate(schema["features"]):
-        inputs[feat] = cols[i % 3].number_input(prettify(feat), value=0.0)
+    for i, feat in enumerate(predict_feats):
+        s = stats.get(feat)
+        help_txt = (
+            f"Observed range: {s['min']:.2f} – {s['max']:.2f}" if s
+            else "No stats in regional datasets — value is extrapolated by the model."
+        )
+        cols[i % 3].number_input(prettify(feat), help=help_txt, key=f"in_{feat}")
+
+    inputs = {f: float(st.session_state[f"in_{f}"]) for f in predict_feats}
 
     if st.button("Predict"):
+        # validation: out-of-distribution checks against training ranges
+        oor = [
+            f"{prettify(f)} (observed {s['min']:.2f} – {s['max']:.2f})"
+            for f, v in inputs.items()
+            if (s := stats.get(f)) and not (s["min"] <= v <= s["max"])
+        ]
+        zero_like = sum(
+            1 for f, v in inputs.items()
+            if v == 0.0 and abs(stats.get(f, {}).get("median", 1.0)) > 0
+        )
+        if zero_like > len(predict_feats) / 2:
+            st.error(
+                "Most inputs are 0 while the training data is not — this vector is "
+                "outside anything the model has seen, so no score would be meaningful. "
+                "Load a real sample or enter realistic values."
+            )
+            st.stop()
+        if oor:
+            st.warning(
+                f"{len(oor)} input(s) outside the observed training range — the "
+                f"prediction is an extrapolation: {', '.join(oor[:10])}"
+                + (" …" if len(oor) > 10 else "")
+            )
+
         input_df = pd.DataFrame([inputs])
+        expected = list(getattr(model, "feature_names_in_", schema["features"]))
+        for col in expected:
+            if col not in input_df.columns:
+                input_df[col] = np.nan  # target + any schema/CSV gaps → missing, not 0
+        input_df = input_df[expected]
+
         pred = model.predict(input_df)[0]
         st.success(f"Predicted Wine Quality Score: **{round(pred, 2)}**")
 
