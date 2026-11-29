@@ -15,7 +15,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 41.15,
+    "lon": 24.15
   },
   "Μεταξάτων": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -51,7 +53,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 37.75,
+    "lon": 26.98
   },
   "Πλαγιές Αιγιαλείας": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -231,7 +235,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 37.9,
+    "lon": 23.87
   },
   "Μαντινεία": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -240,7 +246,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 37.62,
+    "lon": 22.4
   },
   "Κόρινθος": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -339,7 +347,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 36.42,
+    "lon": 25.43
   },
   "Αγορά": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -456,7 +466,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 40.69,
+    "lon": 21.69
   },
   "Ρετσίνα Γιάλτρων": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -699,7 +711,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 35.34,
+    "lon": 25.13
   },
   "Πεζά": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -744,7 +758,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 37.82,
+    "lon": 22.66
   },
   "Αρχάνες": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -816,7 +832,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 39.75,
+    "lon": 20.65
   },
   "Θήβα": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -942,7 +960,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 35.51,
+    "lon": 24.02
   },
   "Μονεμβασία- Malvasia": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -978,7 +998,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 37.04,
+    "lon": 22.11
   },
   "Αργολίδα": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -1104,7 +1126,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 38.25,
+    "lon": 21.73
   },
   "Επανομή": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -1113,7 +1137,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 40.43,
+    "lon": 22.93
   },
   "Ρετσίνα Παλλήνης": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -1131,7 +1157,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 39.87,
+    "lon": 25.06
   },
   "Πλαγιές Κιθαιρώνα": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -1212,7 +1240,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 40.63,
+    "lon": 22.07
   },
   "Ρομπόλα Κεφαλληνίας": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -1221,7 +1251,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 38.17,
+    "lon": 20.49
   },
   "Χαλικούνα": {
     "designation": "Protected Geographical Indication (PGI)",
@@ -1239,7 +1271,9 @@
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
-    "emoji": "🍇"
+    "emoji": "🍇",
+    "lat": 39.9,
+    "lon": 22.55
   },
   "Μαυροδάφνη Πατρών": {
     "designation": "Protected Designation of Origin (PDO)",
@@ -1317,15 +1351,6 @@
     "designation": "Protected Designation of Origin (PDO)",
     "status": "Registered",
     "registered": "1982-12-31",
-    "description": "Officially recognized Greek wine region.",
-    "climate": "Unknown",
-    "varietal": "Unknown",
-    "emoji": "🍇"
-  },
-  "NaN": {
-    "designation": NaN,
-    "status": NaN,
-    "registered": "NaT",
     "description": "Officially recognized Greek wine region.",
     "climate": "Unknown",
     "varietal": "Unknown",
