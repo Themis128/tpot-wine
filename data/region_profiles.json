@@ -142,5 +142,264 @@
         "Mavrodaphne"
       ]
     }
+  },
+  "Cephalonia": {
+    "description": "Ionian island whose mountain vineyards produce the signature Robola whites.",
+    "climate": "Mediterranean Island",
+    "varietal": "Robola, Mavrodaphne",
+    "emoji": "🏝️",
+    "designation": "PDO Robola of Cephalonia",
+    "registered": "1981",
+    "lat": 38.175,
+    "lon": 20.5697,
+    "pgi": [
+      "PGI Slopes of Ainos"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Robola",
+        "Muscat",
+        "Moschatella",
+        "Tsaousi",
+        "Zakynthino"
+      ],
+      "red": [],
+      "black": [
+        "Mavrodaphne",
+        "Thiniatiko"
+      ]
+    }
+  },
+  "Chania": {
+    "description": "Western Crete region reviving native varieties like Romeiko and Vidiano.",
+    "climate": "Mediterranean",
+    "varietal": "Romeiko, Vidiano, Vilana",
+    "emoji": "🫒",
+    "designation": "PGI Chania",
+    "registered": "2011",
+    "lat": 35.5138,
+    "lon": 24.018,
+    "pgi": [
+      "PGI Crete"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Vidiano",
+        "Vilana",
+        "Romeiko",
+        "Plyto",
+        "Dafni"
+      ],
+      "red": [
+        "Romeiko"
+      ],
+      "black": [
+        "Kotsifali",
+        "Mandilaria",
+        "Liatiko"
+      ]
+    }
+  },
+  "Drama": {
+    "description": "Cool northern Macedonian valley producing aromatic whites and elegant reds.",
+    "climate": "Continental",
+    "varietal": "Assyrtiko, Sauvignon Blanc, Agiorgitiko",
+    "emoji": "🌲",
+    "designation": "PGI Drama",
+    "registered": "2004",
+    "lat": 41.1528,
+    "lon": 24.1473,
+    "pgi": [
+      "PGI Macedonia"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Assyrtiko",
+        "Sauvignon Blanc",
+        "Chardonnay",
+        "Malagousia"
+      ],
+      "red": [],
+      "black": [
+        "Agiorgitiko",
+        "Cabernet Sauvignon",
+        "Merlot",
+        "Limnio"
+      ]
+    }
+  },
+  "Epanomi": {
+    "description": "Coastal vineyards south of Thessaloniki, a hub for Malagousia and organic estates.",
+    "climate": "Mediterranean Coastal",
+    "varietal": "Malagousia, Assyrtiko",
+    "emoji": "🌊",
+    "designation": "PGI Epanomi",
+    "registered": "2004",
+    "lat": 40.4263,
+    "lon": 22.927,
+    "pgi": [
+      "PGI Macedonia"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Malagousia",
+        "Assyrtiko",
+        "Sauvignon Blanc"
+      ],
+      "red": [],
+      "black": [
+        "Xinomavro",
+        "Syrah",
+        "Merlot"
+      ]
+    }
+  },
+  "Heraklion": {
+    "description": "Central Crete's core wine zone, home to the Peza, Archanes and Dafnes appellations.",
+    "climate": "Mediterranean",
+    "varietal": "Vidiano, Kotsifali, Mandilaria",
+    "emoji": "🏺",
+    "designation": "PGI Heraklion",
+    "registered": "2011",
+    "lat": 35.3387,
+    "lon": 25.1442,
+    "pgi": [
+      "PGI Crete"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Vidiano",
+        "Vilana",
+        "Thrapsathiri",
+        "Muscat of Spina"
+      ],
+      "red": [],
+      "black": [
+        "Kotsifali",
+        "Mandilaria",
+        "Liatiko"
+      ]
+    }
+  },
+  "Koropi": {
+    "description": "Historic Attica zone at the heart of the Retsina tradition.",
+    "climate": "Mediterranean",
+    "varietal": "Savatiano",
+    "emoji": "🌲",
+    "designation": "PGI Retsina Koropi (Traditional Appellation)",
+    "registered": "2004",
+    "lat": 37.897,
+    "lon": 23.8715,
+    "pgi": [
+      "PGI Attiki"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Savatiano",
+        "Roditis",
+        "Assyrtiko"
+      ],
+      "red": [],
+      "black": [
+        "Agiorgitiko"
+      ]
+    }
+  },
+  "Lemnos": {
+    "description": "Volcanic North Aegean island famed for sweet Muscat of Alexandria and Limnio.",
+    "climate": "Island",
+    "varietal": "Muscat of Alexandria, Limnio",
+    "emoji": "🌋",
+    "designation": "PDO Lemnos",
+    "registered": "1981",
+    "lat": 39.8742,
+    "lon": 25.0564,
+    "pgi": [
+      "PGI Aegean Sea"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Muscat of Alexandria"
+      ],
+      "red": [],
+      "black": [
+        "Limnio",
+        "Fokiano"
+      ]
+    }
+  },
+  "Messinia": {
+    "description": "Southwest Peloponnese olive-and-vine country around Kalamata.",
+    "climate": "Mediterranean",
+    "varietal": "Fileri, Agiorgitiko, Cabernet Sauvignon",
+    "emoji": "🫒",
+    "designation": "PGI Messinia",
+    "registered": "2004",
+    "lat": 37.0389,
+    "lon": 22.1127,
+    "pgi": [
+      "PGI Peloponnese"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Fileri",
+        "Roditis",
+        "Malagousia"
+      ],
+      "red": [],
+      "black": [
+        "Agiorgitiko",
+        "Mavrodaphne",
+        "Cabernet Sauvignon"
+      ]
+    }
+  },
+  "Samos": {
+    "description": "Steep terraced island vineyards yielding celebrated sweet Muscat wines.",
+    "climate": "Island Mountainous",
+    "varietal": "Muscat Blanc à Petits Grains",
+    "emoji": "🍯",
+    "designation": "PDO Samos",
+    "registered": "1981",
+    "lat": 37.7537,
+    "lon": 26.9768,
+    "pgi": [
+      "PGI Aegean Sea"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Muscat Blanc à Petits Grains"
+      ],
+      "red": [],
+      "black": [
+        "Fokiano",
+        "Avgoustiatis"
+      ]
+    }
+  },
+  "Zitsa": {
+    "description": "High-altitude Epirus zone producing crisp Debina whites and sparkling wines.",
+    "climate": "Continental Mountainous",
+    "varietal": "Debina",
+    "emoji": "🥂",
+    "designation": "PDO Zitsa",
+    "registered": "1972",
+    "lat": 39.755,
+    "lon": 20.645,
+    "pgi": [
+      "PGI Ioannina"
+    ],
+    "grape_varieties": {
+      "white": [
+        "Debina",
+        "Vlahiko",
+        "Bekari"
+      ],
+      "red": [],
+      "black": [
+        "Vlahiko",
+        "Bekari"
+      ]
+    }
   }
 }

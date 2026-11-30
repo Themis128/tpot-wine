@@ -75,30 +75,6 @@ def get_region_file_map():
 
 def prettify(name): return name.replace("_", " ").title()
 
-# region_profiles.json is keyed by Greek names; datasets use English names.
-REGION_PROFILE_KEY = {
-    "Amyntaio": "Αμύνταιο",
-    "Cephalonia": "Ρομπόλα Κεφαλληνίας",
-    "Chania": "Χανιά",
-    "Drama": "Δράμα",
-    "Epanomi": "Επανομή",
-    "Heraklion": "Ηράκλειο",
-    "Koropi": "Ρετσίνα Κορωπίου / Ρετσίνα Κρωπίας",
-    "Lemnos": "Λήμνος",
-    "Mantineia": "Μαντινεία",
-    "Messinia": "Μεσσηνία",
-    "Naoussa": "Νάουσα",
-    "Nemea": "Νεμέα",
-    "Patras": "Πάτρα",
-    "Rapsani": "Ραψάνη",
-    "Samos": "Σάμος",
-    "Santorini": "Σαντορίνη",
-    "Zitsa": "Ζίτσα",
-}
-
-def get_region_profile(region):
-    return region_profiles.get(REGION_PROFILE_KEY.get(region, region), {})
-
 # ========== INIT ==========
 model = load_model()
 schema = load_schema()
@@ -128,7 +104,7 @@ elif page == "📂 Explore Data":
     selected_region = st.selectbox("Choose a region", list(region_map.keys()))
     if selected_region:
         df = load_and_clean_csv(region_map[selected_region])
-        profile = get_region_profile(selected_region)
+        profile = region_profiles.get(selected_region, {})
 
         st.markdown(f"""
         ### {profile.get('emoji', '')} {selected_region}
@@ -311,7 +287,7 @@ elif page == "📄 Reports":
 
     if selected_region:
         df = load_and_clean_csv(region_map[selected_region])
-        profile = get_region_profile(selected_region)
+        profile = region_profiles.get(selected_region, {})
         target = "wine_quality_score"
 
         if target in df.columns:
