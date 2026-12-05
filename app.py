@@ -15,8 +15,63 @@ from preprocessing import load_and_clean_csv
 from generate_report import generate_insight_report
 
 # ========== CONFIG ==========
-st.set_page_config(page_title="Wine Quality Forecast", layout="wide")
+st.set_page_config(
+    page_title="Wine Quality Forecast — Cloudless",
+    page_icon="assets/cloudless-icon.png",
+    layout="wide",
+)
 BASE_DIR = Path(__file__).parent
+
+# ========== CLOUDLESS BRAND ==========
+BRAND_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Work+Sans:wght@400;500&display=swap');
+html, body, [data-testid="stAppViewContainer"] {
+    font-family: 'Work Sans', sans-serif;
+}
+h1, h2, h3, [data-testid="stHeading"] {
+    font-family: 'Instrument Sans', sans-serif !important;
+    color: #e8eef8;
+}
+.brand-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; margin-bottom: 10px;
+    background: linear-gradient(90deg, #0b1220 60%, #12203a);
+    border: 1px solid rgba(34,211,230,.35); border-radius: 12px;
+}
+.brand-header .brand-title { font-family:'Instrument Sans'; font-weight:700; font-size:1.5rem; color:#e8eef8; margin:0; }
+.brand-header .brand-sub { color:#22d3e6; font-size:.9rem; margin:0; letter-spacing:.04em; }
+.brand-badge {
+    margin-left:auto; font-size:.75rem; color:#22d3e6;
+    border:1px solid rgba(34,211,230,.5); border-radius:999px; padding:3px 12px;
+}
+[data-testid="stSidebar"] { background:#0a0f1c; border-right:1px solid rgba(34,211,230,.18); }
+.brand-footer { color:#7c8db0; font-size:.8rem; text-align:center; padding:14px 0 4px; }
+.brand-footer a { color:#22d3e6; text-decoration:none; }
+</style>
+"""
+st.markdown(BRAND_CSS, unsafe_allow_html=True)
+
+
+def brand_header(title: str):
+    st.markdown(
+        f'<div class="brand-header">'
+        f'<img src="data:image/png;base64,{__import__("base64").b64encode((BASE_DIR / "assets" / "cloudless-icon.png").read_bytes()).decode()}" width="42"/>'
+        f'<div><p class="brand-title">{title}</p>'
+        f'<p class="brand-sub">CLOUDLESS — MANAGED CLOUD &amp; AI</p></div>'
+        f'<span class="brand-badge">cloudless.gr</span></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def brand_footer():
+    st.sidebar.markdown("---")
+    st.sidebar.markdown(
+        '<div class="brand-footer">Powered by '
+        '<a href="https://cloudless.gr" target="_blank">Cloudless</a>'
+        ' · Baltzakis Themistoklis</div>',
+        unsafe_allow_html=True,
+    )
 DATA_DIR = BASE_DIR / "data"
 MODELS_DIR = BASE_DIR / "models"
 SCHEMA_PATH = DATA_DIR / "schema.json"
@@ -88,7 +143,7 @@ page = st.sidebar.radio("Navigation", [
 
 # ========== PAGE: OVERVIEW ==========
 if page == "🏠 Overview":
-    st.title("Wine Quality Forecasting Dashboard")
+    brand_header("Wine Quality Forecasting Dashboard")
     st.metric("R²", f"{metrics['r2']:.3f}")
     st.metric("RMSE", f"{metrics['rmse']:.3f}")
     st.metric("MAE", f"{metrics['mae']:.3f}")
@@ -99,7 +154,7 @@ if page == "🏠 Overview":
 
 # ========== PAGE: EXPLORE ==========
 elif page == "📂 Explore Data":
-    st.title("📂 Explore Wine Region Datasets")
+    brand_header("Explore Wine Region Datasets")
     region_map = get_region_file_map()
     selected_region = st.selectbox("Choose a region", list(region_map.keys()))
     if selected_region:
@@ -128,7 +183,7 @@ elif page == "📂 Explore Data":
 
 # ========== PAGE: TRAIN ==========
 elif page == "📈 Train New Model":
-    st.title("📈 Train New Model from Dataset")
+    brand_header("Train New Model from Dataset")
     train_file = st.file_uploader("Upload training data", type="csv")
     if train_file:
         df = load_and_clean_csv(train_file)
@@ -171,7 +226,7 @@ elif page == "📈 Train New Model":
 
 # ========== PAGE: PREDICT ==========
 elif page == "🔍 Predict Sample":
-    st.title("🔍 Predict Wine Quality")
+    brand_header("Predict Wine Quality")
     target = schema.get("target", "wine_quality_score")
     predict_feats = [f for f in schema["features"] if f != target]
     stats = load_feature_stats()
@@ -249,7 +304,7 @@ elif page == "🔍 Predict Sample":
 
 # ========== PAGE: ANALYTICS ==========
 elif page == "📊 Advanced Analytics":
-    st.title("📊 Advanced KPI Insights")
+    brand_header("Advanced KPI Insights")
     region_map = get_region_file_map()
     selected_region = st.selectbox("Choose region for analysis", list(region_map.keys()))
 
@@ -281,7 +336,7 @@ elif page == "📊 Advanced Analytics":
 
 # ========== PAGE: REPORTS ==========
 elif page == "📄 Reports":
-    st.title("📄 Generate Scientific PDF Report")
+    brand_header("Generate Scientific PDF Report")
     region_map = get_region_file_map()
     selected_region = st.selectbox("Choose region to analyze", list(region_map.keys()))
 
@@ -332,7 +387,7 @@ elif page == "📄 Reports":
 
 # ========== PAGE: EXPORT ==========
 elif page == "⬇️ Export":
-    st.title("⬇️ Export Tools")
+    brand_header("Export Tools")
     if st.button("Download Model"):
         with open(MODELS_DIR / "model.pkl", "rb") as f:
             st.download_button("Download Model File", f.read(), "model.pkl")
@@ -344,6 +399,5 @@ elif page == "⬇️ Export":
         st.download_button("Download Metrics", f.read(), "metrics.json", mime="application/json")
 
 # ========== FOOTER ==========
-st.sidebar.markdown("---")
-st.sidebar.markdown("👨‍🔬 Built by Baltzakis Themistoklis")
+brand_footer()
  
