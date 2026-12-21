@@ -1,16 +1,8 @@
-# Python
 __pycache__/
 *.py[cod]
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Logs & Models
-logs/
-models/
-*.log
-*.joblib
-
-# Virtual Envs
+*.egg-info/
 .env
+.DS_Store
+.ipynb_checkpoints/
+venv/
 .venv/
